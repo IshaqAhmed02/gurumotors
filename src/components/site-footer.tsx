@@ -1,18 +1,11 @@
 import { BrandLogo } from "@/components/brand-logo";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { business } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="footer-top shell">
-        <div>
-          <span className="eyebrow">Ready when you are</span>
-          <h2>LET’S GET<br /><em>YOU MOVING.</em></h2>
-        </div>
-        <Link href="/appointments" className="button button-red button-large">Book a service <ArrowUpRight size={20} aria-hidden="true" /></Link>
-      </div>
       <div className="footer-main shell">
         <div className="footer-brand">
           <BrandLogo variant="light" />

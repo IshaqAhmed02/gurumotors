@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
 import { AddToRequest } from "@/components/add-to-request";
 import { Reveal } from "@/components/reveal";
 import { ServiceIcon } from "@/components/service-icon";
-import { business, getService, services } from "@/lib/site";
+import { business, featuredServices, getService, services, shopServices } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,9 +26,29 @@ export default async function ServiceDetailPage({ params }: Props) {
     notFound();
   }
 
+  const serviceIndex = shopServices.includes(service)
+    ? { href: "/shop", label: "Explore services" }
+    : featuredServices.includes(service)
+      ? { href: "/#services", label: "Service highlights" }
+      : { href: "/services#all-services", label: "Service packages" };
+
   return (
     <>
-      <section className="detail-hero"><div className="shell detail-hero-inner"><div className="detail-copy"><Link href="/shop" className="back-link"><ArrowLeft size={17} aria-hidden="true" /> All services</Link><span className="eyebrow">Service {service.number} / 10</span><h1>{service.title.toUpperCase()}</h1><p className="detail-lead">{service.description}</p><div className="detail-actions"><AddToRequest slug={service.slug} /><a href={business.phoneHref} className="button button-outline button-large"><Phone size={18} aria-hidden="true" /> Call the team</a></div></div><div className="detail-art"><span className="detail-art-ring" /><ServiceIcon name={service.icon} size={130} /><span className="detail-art-number">{service.number}</span></div></div></section>
+      <section className="detail-hero">
+        <div className="shell detail-hero-inner">
+          <div className="detail-copy">
+            <Link href={serviceIndex.href} className="back-link"><ArrowLeft size={17} aria-hidden="true" /> {serviceIndex.label}</Link>
+            <span className="eyebrow">{service.eyebrow}</span>
+            <h1>{service.title}</h1>
+            <p className="detail-lead">{service.description}</p>
+            <div className="detail-actions">
+              <AddToRequest slug={service.slug} />
+              <a href={business.phoneHref} className="button button-outline button-large"><Phone size={18} aria-hidden="true" /> Call the team</a>
+            </div>
+          </div>
+          <div className="detail-art"><span className="detail-art-ring" /><ServiceIcon name={service.icon} size={130} /><span className="detail-art-number">{service.number}</span></div>
+        </div>
+      </section>
 
       <section className="section detail-info"><div className="shell detail-info-grid"><Reveal><span className="eyebrow">The next step</span><h2>LET’S GET THE<br /><em>DETAILS RIGHT.</em></h2></Reveal><Reveal delay={0.1}><p className="lead">{service.detail}</p><ul className="check-list"><li><Check size={18} aria-hidden="true" /> Tell us the vehicle make, model and year</li><li><Check size={18} aria-hidden="true" /> Describe any symptoms or concerns</li><li><Check size={18} aria-hidden="true" /> Confirm the scope and price with the workshop</li></ul><Link href="/appointments" className="text-link">Request an appointment <ArrowUpRight size={18} aria-hidden="true" /></Link></Reveal></div></section>
 

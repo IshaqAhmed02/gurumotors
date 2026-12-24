@@ -13,104 +13,83 @@ export type Service = {
   eyebrow: string;
   description: string;
   detail: string;
-  icon: "car" | "scan" | "disc" | "wheel" | "battery" | "snow" | "oil" | "settings" | "shield" | "wrench";
+  icon: "car" | "scan" | "wheel" | "settings" | "shield" | "wrench";
   number: string;
 };
 
-export const services: Service[] = [
+export const featuredServices: Service[] = [
   {
-    slug: "general-car-service",
-    title: "General car service",
-    eyebrow: "Routine care",
-    description: "A practical starting point for keeping your car ready for everyday driving.",
-    detail: "Tell us about your vehicle and what it needs. We’ll help you work out the right service and confirm the scope before any work begins.",
-    icon: "car",
+    slug: "vehicle-inspection",
+    title: "Comprehensive Vehicle Inspection",
+    eyebrow: "Vehicle condition",
+    description: "A check of safety systems, powertrain components and electronic controls.",
+    detail: "The workshop can explain what the inspection covers for your vehicle and discuss any findings with you.",
+    icon: "shield",
     number: "01",
   },
   {
-    slug: "vehicle-inspection",
-    title: "Vehicle inspection",
-    eyebrow: "Know where you stand",
-    description: "A closer look at the systems that matter to your vehicle’s condition and safety.",
-    detail: "An inspection can help build a clearer picture of your vehicle’s condition. Ask the team to confirm the exact checklist for your vehicle.",
-    icon: "shield",
+    slug: "engine-diagnostics",
+    title: "Engine Diagnostics",
+    eyebrow: "Fault finding",
+    description: "Find out what’s behind a warning light or a change in how your engine runs.",
+    detail: "Share the symptoms or warning lights you’ve noticed so the team can advise on the right diagnostic starting point.",
+    icon: "scan",
     number: "02",
   },
   {
-    slug: "engine-diagnostics",
-    title: "Engine diagnostics",
-    eyebrow: "Find the cause",
-    description: "Get a clearer picture when a warning light appears or your car does not feel right.",
-    detail: "Share the symptoms or warning lights you’ve noticed so the team can advise on the right diagnostic starting point.",
-    icon: "scan",
-    number: "03",
-  },
-  {
     slug: "wheel-alignment",
-    title: "Wheel alignment",
-    eyebrow: "Drive straight",
-    description: "Talk to the team about steering feel, uneven tyre wear or a car that pulls to one side.",
+    title: "Wheel Alignment",
+    eyebrow: "Steering and tyre wear",
+    description: "Get help with uneven tyre wear, steering feel or a car that pulls to one side.",
     detail: "Describe the way the vehicle handles and any uneven tyre wear when requesting an appointment.",
     icon: "wheel",
-    number: "04",
-  },
-  {
-    slug: "brake-service",
-    title: "Brake service",
-    eyebrow: "Stop with confidence",
-    description: "A service path for brake concerns, inspections and repairs.",
-    detail: "Tell the team about noises, vibration, pedal feel or any other concern so they can advise on an inspection.",
-    icon: "disc",
-    number: "05",
-  },
-  {
-    slug: "tyre-services",
-    title: "Tyre services",
-    eyebrow: "Grip matters",
-    description: "Support for tyre concerns and the part of the car that meets the road.",
-    detail: "Ask the team which tyre work and brands are available for your vehicle.",
-    icon: "wheel",
-    number: "06",
-  },
-  {
-    slug: "oil-change",
-    title: "Oil change",
-    eyebrow: "Essential maintenance",
-    description: "Keep routine engine maintenance on your radar.",
-    detail: "Oil and filter requirements depend on your vehicle, so the team should confirm the right specification and quote.",
-    icon: "oil",
-    number: "07",
-  },
-  {
-    slug: "battery-service",
-    title: "Battery service",
-    eyebrow: "Reliable starts",
-    description: "Ask about battery checks when starting becomes unpredictable.",
-    detail: "Describe any slow starts or electrical symptoms when you get in touch.",
-    icon: "battery",
-    number: "08",
-  },
-  {
-    slug: "air-conditioning",
-    title: "Air conditioning",
-    eyebrow: "Comfort in motion",
-    description: "Get help when the cabin is not cooling the way it should.",
-    detail: "Tell the team whether the issue is cooling, airflow, noise or odour.",
-    icon: "snow",
-    number: "09",
-  },
-  {
-    slug: "suspension-repair",
-    title: "Suspension repair",
-    eyebrow: "Control and comfort",
-    description: "Discuss knocks, rough ride quality or changes in handling.",
-    detail: "Share the symptoms and when they happen so the team can recommend an inspection.",
-    icon: "settings",
-    number: "10",
+    number: "03",
   },
 ];
 
-export const featuredServices = services.slice(0, 4);
+export const servicePackages: Service[] = [
+  {
+    slug: "comprehensive-diagnostic-assessment",
+    title: "Comprehensive Diagnostic Assessment",
+    eyebrow: "Diagnostics",
+    description: "A mechanical and electronic assessment to investigate faults and identify issues that may need attention.",
+    detail: "Share any warning lights or symptoms with the workshop so the team can confirm what the assessment will cover.",
+    icon: "scan",
+    number: "04",
+  },
+  {
+    slug: "preventive-maintenance-package",
+    title: "Preventive Maintenance Package",
+    eyebrow: "Scheduled maintenance",
+    description: "Scheduled fluid changes, filter replacement and a safety check.",
+    detail: "Let the workshop know your vehicle’s make, model, year and service history so the team can confirm what maintenance is due.",
+    icon: "wrench",
+    number: "05",
+  },
+  {
+    slug: "advanced-engine-calibration",
+    title: "Advanced Engine Calibration",
+    eyebrow: "Engine calibration",
+    description: "Calibration of ignition, fuel injection and emission controls.",
+    detail: "Ask the workshop whether calibration is suitable for your vehicle and which systems the work would cover.",
+    icon: "settings",
+    number: "06",
+  },
+];
+
+export const shopServices: Service[] = [
+  {
+    slug: "general-car-service",
+    title: "General Car Service",
+    eyebrow: "Routine servicing",
+    description: "A starting point for keeping your car ready for everyday driving.",
+    detail: "Tell us about your vehicle and what it needs. We’ll help you work out the right service and confirm the scope before any work begins.",
+    icon: "car",
+    number: "07",
+  },
+];
+
+export const services = [...featuredServices, ...servicePackages, ...shopServices];
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);

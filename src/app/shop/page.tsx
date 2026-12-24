@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, ClipboardList, MessageCircle, Wrench } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ServiceCard } from "@/components/service-card";
-import { services } from "@/lib/site";
+import { shopServices } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Explore services", description: "Browse the automotive service areas at Guru Motors & Tyres and build a service request for your vehicle." };
 
@@ -13,7 +13,19 @@ export default function ShopPage() {
     <>
       <section className="inner-hero catalogue-hero"><div className="shell inner-hero-content"><span className="eyebrow">Explore / 04</span><h1>FIND YOUR<br /><em>NEXT MOVE.</em></h1><p>Browse the service areas, save what you need and start a conversation with the workshop.</p></div><span className="inner-hero-index" aria-hidden="true">04</span></section>
 
-      <section className="section catalogue-section"><div className="shell"><Reveal className="section-heading split-heading"><div><span className="eyebrow">The service catalogue</span><h2>EVERY DRIVE <em>IS DIFFERENT.</em></h2></div><p className="heading-aside">Choose a service that sounds right, or simply tell us what your car is doing. The workshop can confirm the appropriate work and quote.</p></Reveal><div className="service-grid catalogue-grid">{services.map((service, index) => <Reveal key={service.slug} delay={(index % 3) * 0.06}><ServiceCard service={service} compact /></Reveal>)}</div></div></section>
+      <section className="section catalogue-section">
+        <div className="shell">
+          <Reveal className="section-heading split-heading">
+            <h2>Routine <em>servicing</em></h2>
+            <p className="heading-aside">For diagnostics, maintenance or engine calibration, <Link href="/services" className="text-link">see service packages <ArrowUpRight size={16} aria-hidden="true" /></Link></p>
+          </Reveal>
+          <div className="service-grid shop-service-grid">
+            {shopServices.map((service) => (
+              <Reveal key={service.slug}><ServiceCard service={service} /></Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="catalogue-feature"><div className="catalogue-feature-image"><Image src="/images/engine-parts.webp" alt="Illustration of an engine and its components" fill sizes="(max-width: 900px) 100vw, 50vw" className="cover-image" /></div><div className="catalogue-feature-copy"><Reveal><span className="eyebrow">Not sure what to choose?</span><h2>START WITH<br /><em>THE SYMPTOM.</em></h2><p>A warning light, a strange noise or a service reminder is enough to start the conversation. Tell us what you’ve noticed and we’ll help work out the next step.</p><Link href="/appointments" className="button button-red button-large">Ask the team <ArrowUpRight size={18} aria-hidden="true" /></Link></Reveal></div></section>
 

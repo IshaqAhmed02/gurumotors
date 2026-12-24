@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Guru Motors & Tyres",
     description: "Quality service. Fair price. Every time.",
-    images: ["/images/hero-daylight-car.webp"],
+    images: ["/images/hero-workshop-diagnostics.webp"],
     type: "website",
   },
 };

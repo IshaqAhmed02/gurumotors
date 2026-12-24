@@ -11,13 +11,11 @@ export default function HomePage() {
     <>
       <HeroShowcase />
 
-      <div className="ticker" aria-hidden="true"><div className="ticker-track">SERVICE <span>✳</span> DIAGNOSTICS <span>✳</span> TYRES <span>✳</span> ALIGNMENT <span>✳</span> SERVICE <span>✳</span> DIAGNOSTICS <span>✳</span> TYRES <span>✳</span> ALIGNMENT <span>✳</span></div></div>
-
       <section className="section section-services" id="services">
         <div className="shell">
           <Reveal className="section-heading split-heading">
             <div><span className="eyebrow">01 / What we do</span><h2>CARE FOR <em>EVERY MILE.</em></h2></div>
-            <div className="heading-aside"><p>A clearer path from “something feels off” to knowing what comes next. Explore the service areas and find the right starting point for your car.</p><Link href="/shop" className="text-link">See all services <MoveUpRight size={18} aria-hidden="true" /></Link></div>
+            <div className="heading-aside"><p>Start with an inspection, engine diagnostics or wheel alignment. If you’re unsure, tell us what you’ve noticed.</p><Link href="/services" className="text-link">See service packages <MoveUpRight size={18} aria-hidden="true" /></Link></div>
           </Reveal>
           <div className="service-grid feature-grid">
             {featuredServices.map((service, index) => <Reveal key={service.slug} delay={index * 0.07}><ServiceCard service={service} /></Reveal>)}

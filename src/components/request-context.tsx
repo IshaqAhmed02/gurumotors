@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import { getService } from "@/lib/site";
 
 type RequestContextValue = {
   items: string[];
@@ -31,7 +32,9 @@ export function RequestProvider({ children }: { children: React.ReactNode }) {
   const items = useMemo(() => {
     try {
       const saved = JSON.parse(raw);
-      return Array.isArray(saved) ? saved.filter((item): item is string => typeof item === "string") : [];
+      return Array.isArray(saved)
+        ? saved.filter((item): item is string => typeof item === "string" && Boolean(getService(item)))
+        : [];
     } catch {
       return [];
     }

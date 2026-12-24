@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CircleGauge, ScanLine, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ServiceCard } from "@/components/service-card";
-import { services } from "@/lib/site";
+import { servicePackages } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Services", description: "Explore vehicle servicing, inspections, diagnostics, tyres, alignment and more at Guru Motors & Tyres in Truganina." };
+export const metadata: Metadata = { title: "Services", description: "Explore diagnostic assessments, preventive maintenance and engine calibration at Guru Motors & Tyres in Truganina." };
 
 export default function ServicesPage() {
   return (
@@ -20,21 +20,19 @@ export default function ServicesPage() {
         <span className="inner-hero-index" aria-hidden="true">01</span>
       </section>
 
-      <section className="section services-overview">
-        <div className="shell">
-          <Reveal className="section-heading split-heading"><div><span className="eyebrow">At a glance</span><h2>START WITH <em>THE BASICS.</em></h2></div><p className="heading-aside">Explore inspections, diagnostics, alignment and other service areas for the road ahead.</p></Reveal>
-          <div className="overview-list">
-            <Reveal><div className="overview-item"><ShieldCheck size={35} strokeWidth={1.4} aria-hidden="true" /><span>01</span><div><h3>Vehicle inspections</h3><p>A closer look at safety and key vehicle systems.</p></div><ArrowUpRight size={22} aria-hidden="true" /></div></Reveal>
-            <Reveal delay={0.07}><div className="overview-item"><ScanLine size={35} strokeWidth={1.4} aria-hidden="true" /><span>02</span><div><h3>Diagnostics</h3><p>Help to understand faults, warning lights and changes in performance.</p></div><ArrowUpRight size={22} aria-hidden="true" /></div></Reveal>
-            <Reveal delay={0.14}><div className="overview-item"><CircleGauge size={35} strokeWidth={1.4} aria-hidden="true" /><span>03</span><div><h3>Wheel alignment</h3><p>Discuss steering feel, uneven tyre wear and how your car tracks.</p></div><ArrowUpRight size={22} aria-hidden="true" /></div></Reveal>
-          </div>
-        </div>
-      </section>
-
       <section className="section section-alt" id="all-services">
         <div className="shell">
-          <Reveal className="section-heading"><span className="eyebrow">Explore the range</span><h2>MORE WAYS TO <em>KEEP MOVING.</em></h2><p>Build a service request, then talk with the team about availability, scope and pricing for your vehicle.</p></Reveal>
-          <div className="service-grid catalogue-grid">{services.map((service, index) => <Reveal key={service.slug} delay={(index % 3) * 0.07}><ServiceCard service={service} compact /></Reveal>)}</div>
+          <Reveal className="section-heading">
+            <h2>Service <em>packages</em></h2>
+            <p>Choose a package to discuss availability, scope and pricing for your vehicle.</p>
+          </Reveal>
+          <div className="service-grid catalogue-grid">
+            {servicePackages.map((service, index) => (
+              <Reveal key={service.slug} delay={index * 0.07}>
+                <ServiceCard service={service} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
