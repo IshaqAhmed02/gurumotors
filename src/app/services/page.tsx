@@ -4,23 +4,26 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ServiceCard } from "@/components/service-card";
 import { servicePackages, workshopServices } from "@/lib/site";
+import { InnerShowcase } from "@/components/inner-showcase";
+import heroStyles from "@/components/hero-showcase.module.css";
 
 export const metadata: Metadata = { title: "Services", description: "Browse car servicing, inspections, wheel alignment and service packages at Guru Motors & Tyres in Truganina." };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="inner-hero services-hero">
-        <div className="shell inner-hero-content">
-          <span className="eyebrow">What we do / 01</span>
-          <h1>THE RIGHT CARE<br /><em>FOR THE ROAD AHEAD.</em></h1>
-          <p>Whatever brought you here, start with a clear conversation about your vehicle and the work it needs.</p>
-          <a href="#workshop-services" className="button button-red button-large">Browse services <ArrowDown size={18} aria-hidden="true" /></a>
-        </div>
-        <span className="inner-hero-index" aria-hidden="true">01</span>
-      </section>
+      <InnerShowcase
+        id="services-heading"
+        eyebrow="What we do / Truganina"
+        title={<>The right care <em>for the road ahead.</em></>}
+        description="Whatever brought you here, start with a clear conversation about your vehicle and the work it needs."
+        image="/images/hero-daylight-service.webp"
+        imageAlt="A mechanic working beside a red car in a bright workshop"
+        imageClassName={heroStyles.servicePhoto}
+        action={<a href="#workshop-services" className="button button-red">Browse services <ArrowDown size={18} aria-hidden="true" /></a>}
+      />
 
-      <section className="section section-services" id="workshop-services" aria-labelledby="workshop-services-heading">
+      <section className="section section-services boxed-section" id="workshop-services" aria-labelledby="workshop-services-heading">
         <div className="shell">
           <Reveal className="section-heading">
             <h2 id="workshop-services-heading">Workshop <em>services</em></h2>
@@ -36,7 +39,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section-alt" id="all-services" aria-labelledby="service-packages-heading">
+      <section className="section section-alt boxed-section" id="all-services" aria-labelledby="service-packages-heading">
         <div className="shell">
           <Reveal className="section-heading">
             <h2 id="service-packages-heading">Service <em>packages</em></h2>
@@ -52,7 +55,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="catalogue-feature" aria-labelledby="service-help-heading">
+      <section className="catalogue-feature boxed-feature" aria-labelledby="service-help-heading">
         <div className="shell">
           <Reveal className="catalogue-feature-copy">
             <span className="eyebrow">Not sure what to choose?</span>

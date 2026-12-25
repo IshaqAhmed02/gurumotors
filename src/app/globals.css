@@ -488,3 +488,33 @@ body { background: #f7f4ef; color: #211d1b; }
 .section-services .heading-aside p { color: #5a5554; }
 .section-services .heading-aside .text-link { color: #191719; }
 .section-services .heading-aside .text-link:hover { color: var(--red); }
+
+/* Boxed interior pages follow the homepage's inset hero and story panels. */
+.boxed-section,
+.boxed-feature {
+  width: min(100% - 48px, 1920px);
+  margin: 0 auto 32px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.boxed-section { scroll-margin-top: 24px; }
+.boxed-section .shell,
+.boxed-feature .shell { width: min(100% - 96px, 1440px); }
+.boxed-section.section-services::before { display: none; }
+.boxed-feature { scroll-margin-top: 24px; }
+.about-intro.boxed-section { background: #fbf8f3; }
+.location-section.boxed-section { background: #f7f1e9; }
+.location-section .location-art { border-radius: 14px; }
+.section-alt .value-card { height: 100%; border-radius: 14px; }
+
+@media (max-width: 900px) {
+  .boxed-section .shell,
+  .boxed-feature .shell { width: min(100% - 64px, 1440px); }
+}
+
+@media (max-width: 650px) {
+  .boxed-section,
+  .boxed-feature { width: calc(100% - 24px); margin-bottom: 24px; border-radius: 14px; }
+  .boxed-section .shell,
+  .boxed-feature .shell { width: calc(100% - 36px); }
+}

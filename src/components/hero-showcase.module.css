@@ -39,6 +39,8 @@
 }
 
 .title span { display: block; }
+.innerTitle { font-size: clamp(52px, 6vw, 96px); }
+.innerTitle em { color: var(--workshop-mint); font-style: normal; }
 
 .description {
   max-width: 33ch;
@@ -96,6 +98,8 @@
   object-position: 56% 60%;
   transform-origin: 70% 63%;
 }
+.servicePhoto { object-position: 58% 54%; }
+.aboutPhoto { object-position: 63% 52%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .artwork { animation: artwork-arrive 1.15s cubic-bezier(.2,.75,.2,1) both; }
@@ -152,6 +156,7 @@
 
   .copy { width: auto; padding: 28px clamp(20px, 5vw, 36px) 12px; }
   .title { font-size: clamp(51px, 10.5vw, 76px); }
+  .innerTitle { font-size: clamp(48px, 10vw, 74px); }
   .description { margin-bottom: 15px; }
   .actions { column-gap: 16px; }
 
@@ -165,5 +170,7 @@
   }
 
   .photo { object-position: right 65%; }
+  .servicePhoto { object-position: 67% 55%; }
+  .aboutPhoto { object-position: 70% 52%; }
   .copy { animation: none; }
 }
