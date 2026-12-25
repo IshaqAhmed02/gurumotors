@@ -15,7 +15,33 @@ export default function AboutPage() {
 
       <section className="section section-alt"><div className="shell"><Reveal className="section-heading"><span className="eyebrow">What matters</span><h2>BUILT AROUND <em>THE DRIVE.</em></h2></Reveal><div className="values-grid"><Reveal><div className="value-card"><span>01</span><MessageCircle size={32} strokeWidth={1.4} aria-hidden="true" /><h3>Clear conversation</h3><p>Tell us what is happening. We’ll help you identify a sensible first step.</p></div></Reveal><Reveal delay={0.08}><div className="value-card"><span>02</span><ShieldCheck size={32} strokeWidth={1.4} aria-hidden="true" /><h3>Care that fits</h3><p>Different vehicles need different attention. The scope should be clear before work begins.</p></div></Reveal><Reveal delay={0.16}><div className="value-card"><span>03</span><Wrench size={32} strokeWidth={1.4} aria-hidden="true" /><h3>Practical service</h3><p>From routine upkeep to investigating a concern, we focus on the next useful action.</p></div></Reveal></div></div></section>
 
-      <section className="section location-section"><div className="shell location-grid"><Reveal><span className="eyebrow">Find us</span><h2>RIGHT HERE IN <em>TRUGANINA.</em></h2><p>{business.address}</p><div className="location-actions"><a href={business.mapsUrl} target="_blank" rel="noreferrer" className="button button-outline button-large"><MapPin size={18} aria-hidden="true" /> Get directions</a><Link href="/appointments" className="button button-red button-large">Get in touch <ArrowUpRight size={19} aria-hidden="true" /></Link></div></Reveal><Reveal delay={0.1} className="location-art"><div className="location-coordinates"><span>37°48′ S</span><span>144°45′ E</span></div><div className="location-pin"><MapPin size={57} strokeWidth={1} aria-hidden="true" /></div><span className="location-word">3029</span></Reveal></div></section>
+      <section className="section location-section">
+        <div className="shell location-grid">
+          <Reveal>
+            <span className="eyebrow">Find us</span>
+            <h2>RIGHT HERE IN <em>TRUGANINA.</em></h2>
+            <p>{business.address}</p>
+            <div className="location-actions">
+              <a href={business.mapsUrl} target="_blank" rel="noreferrer" className="button button-outline button-large"><MapPin size={18} aria-hidden="true" /> Get directions</a>
+              <Link href="/appointments" className="button button-red button-large">Get in touch <ArrowUpRight size={19} aria-hidden="true" /></Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="location-art"
+              aria-label="Open workshop directions in Google Maps (opens in a new tab)"
+            >
+              <div className="location-coordinates" aria-hidden="true"><span>37°48′ S</span><span>144°45′ E</span></div>
+              <div className="location-pin" aria-hidden="true"><MapPin size={57} strokeWidth={1} /></div>
+              <span className="location-word" aria-hidden="true">3029</span>
+              <ArrowUpRight className="location-art-arrow" size={20} aria-hidden="true" />
+            </a>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { ServiceCard } from "@/components/service-card";
-import { servicePackages } from "@/lib/site";
+import { servicePackages, workshopServices } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Services", description: "Explore diagnostic assessments, preventive maintenance and engine calibration at Guru Motors & Tyres in Truganina." };
+export const metadata: Metadata = { title: "Services", description: "Browse car servicing, inspections, wheel alignment and service packages at Guru Motors & Tyres in Truganina." };
 
 export default function ServicesPage() {
   return (
@@ -16,15 +15,32 @@ export default function ServicesPage() {
           <span className="eyebrow">What we do / 01</span>
           <h1>THE RIGHT CARE<br /><em>FOR THE ROAD AHEAD.</em></h1>
           <p>Whatever brought you here, start with a clear conversation about your vehicle and the work it needs.</p>
+          <a href="#workshop-services" className="button button-red button-large">Browse services <ArrowDown size={18} aria-hidden="true" /></a>
         </div>
         <span className="inner-hero-index" aria-hidden="true">01</span>
       </section>
 
-      <section className="section section-alt" id="all-services">
+      <section className="section section-services" id="workshop-services" aria-labelledby="workshop-services-heading">
         <div className="shell">
           <Reveal className="section-heading">
-            <h2>Service <em>packages</em></h2>
-            <p>Choose a package to discuss availability, scope and pricing for your vehicle.</p>
+            <h2 id="workshop-services-heading">Workshop <em>services</em></h2>
+            <p>Browse servicing, inspections, engine diagnostics and wheel alignment.</p>
+          </Reveal>
+          <div className="service-grid workshop-grid">
+            {workshopServices.map((service, index) => (
+              <Reveal key={service.slug} delay={index * 0.07}>
+                <ServiceCard service={service} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt" id="all-services" aria-labelledby="service-packages-heading">
+        <div className="shell">
+          <Reveal className="section-heading">
+            <h2 id="service-packages-heading">Service <em>packages</em></h2>
+            <p>Prices are in AUD. Contact the workshop to confirm availability and what’s included for your vehicle.</p>
           </Reveal>
           <div className="service-grid catalogue-grid">
             {servicePackages.map((service, index) => (
@@ -36,10 +52,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="service-photo-band">
-        <Image src="/images/hero-daylight-car.webp" alt="Crimson car inside a bright automotive workshop" fill sizes="100vw" className="cover-image" />
-        <div className="photo-band-shade" />
-        <div className="shell photo-band-content"><Reveal><span className="eyebrow">Ready to get started?</span><h2>TELL US WHAT<br /><em>YOUR CAR NEEDS.</em></h2><p>We’ll help you choose the right next step and confirm details before the work begins.</p><Link href="/appointments" className="button button-red button-large">Book a service <ArrowUpRight size={19} aria-hidden="true" /></Link></Reveal></div>
+      <section className="catalogue-feature" aria-labelledby="service-help-heading">
+        <div className="shell">
+          <Reveal className="catalogue-feature-copy">
+            <span className="eyebrow">Not sure what to choose?</span>
+            <h2 id="service-help-heading">START WITH<br /><em>THE SYMPTOM.</em></h2>
+            <p>A warning light, a strange noise or a service reminder is enough to start the conversation. Tell us what you’ve noticed and we’ll help work out the next step.</p>
+            <Link href="/appointments#booking-form" className="button button-red button-large">Ask the team <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </Reveal>
+        </div>
       </section>
     </>
   );

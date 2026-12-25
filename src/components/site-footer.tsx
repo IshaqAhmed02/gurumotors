@@ -8,14 +8,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main shell">
         <div className="footer-brand">
-          <BrandLogo variant="light" />
+          <BrandLogo />
           <p>Quality service. Fair price. Every time.</p>
         </div>
         <div className="footer-column">
           <span className="footer-label">Navigate</span>
           <Link href="/">Home</Link>
           <Link href="/services">Services</Link>
-          <Link href="/shop">Explore services</Link>
           <Link href="/about">About</Link>
           <Link href="/appointments">Book a service</Link>
         </div>

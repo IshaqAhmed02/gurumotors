@@ -11,7 +11,6 @@ import styles from "./site-header.module.css";
 const navigation = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/shop", label: "Explore" },
   { href: "/about", label: "About" },
 ];
 
@@ -37,7 +36,7 @@ export function SiteHeader() {
     >
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="Guru Motors & Tyres home" onClick={() => setOpen(false)}>
-          <BrandLogo variant="light" />
+          <BrandLogo eager />
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Main navigation">

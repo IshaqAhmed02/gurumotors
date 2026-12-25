@@ -1,25 +1,27 @@
-"use client";
-
-import Link from "next/link";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { AddToRequest } from "@/components/add-to-request";
 import { ServiceIcon } from "@/components/service-icon";
-import { useRequest } from "@/components/request-context";
 import type { Service } from "@/lib/site";
 
-export function ServiceCard({ service }: { service: Service }) {
-  const { add, contains } = useRequest();
-  const added = contains(service.slug);
+const formatPrice = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });
 
+export function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="service-card">
+    <article className="service-card" id={service.slug}>
       <div className="service-card-icon"><ServiceIcon name={service.icon} size={28} /></div>
-      <h3><Link href={`/shop/p/${service.slug}`}>{service.title}</Link></h3>
+      <h3>{service.title}</h3>
+      {service.priceAud !== undefined && (
+        <p className="service-card-price">{formatPrice.format(service.priceAud)}</p>
+      )}
       <p>{service.description}</p>
+      <details className="service-card-details">
+        <summary aria-label={`Service details for ${service.title}`}>
+          Service details <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <p>{service.detail}</p>
+      </details>
       <div className="service-card-actions">
-        <Link href={`/shop/p/${service.slug}`} className="text-link" aria-label={`Explore ${service.title}`}>Explore service <ArrowUpRight size={17} aria-hidden="true" /></Link>
-        <button type="button" className={added ? "add-button added" : "add-button"} onClick={() => add(service.slug)} aria-label={added ? `${service.title} added to request` : `Add ${service.title} to request`} title={added ? "Added to request" : "Add to request"} disabled={added}>
-          {added ? <Check size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
-        </button>
+        <AddToRequest slug={service.slug} title={service.title} />
       </div>
     </article>
   );

@@ -16,14 +16,12 @@ Open http://localhost:3000. To check a production build, run `npm run build` and
 | Route | Purpose |
 | --- | --- |
 | `/` | Home |
-| `/services` | Services overview and full catalogue |
+| `/services` | Workshop services and packages, with details and request actions |
 | `/about` | About and location |
 | `/appointments` | Appointment enquiry form and contact options |
-| `/shop` | Service catalogue |
-| `/shop/p/[slug]` | Individual service detail |
 | `/cart` | Saved service request |
 
-Legacy `/home` and `/services-content` URLs redirect to the new equivalents. The old six `Product Name` URLs redirect to the service catalogue because the source site contains no real product information for them.
+Legacy `/home` redirects to the home page. `/services-content`, `/shop` and old service detail URLs redirect to `/services`.
 
 ## Current demo behaviour
 

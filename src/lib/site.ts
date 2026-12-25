@@ -10,7 +10,7 @@ export const business = {
 export type Service = {
   slug: string;
   title: string;
-  eyebrow: string;
+  priceAud?: number;
   description: string;
   detail: string;
   icon: "car" | "scan" | "wheel" | "settings" | "shield" | "wrench";
@@ -21,7 +21,6 @@ export const featuredServices: Service[] = [
   {
     slug: "vehicle-inspection",
     title: "Comprehensive Vehicle Inspection",
-    eyebrow: "Vehicle condition",
     description: "A check of safety systems, powertrain components and electronic controls.",
     detail: "The workshop can explain what the inspection covers for your vehicle and discuss any findings with you.",
     icon: "shield",
@@ -30,7 +29,6 @@ export const featuredServices: Service[] = [
   {
     slug: "engine-diagnostics",
     title: "Engine Diagnostics",
-    eyebrow: "Fault finding",
     description: "Find out what’s behind a warning light or a change in how your engine runs.",
     detail: "Share the symptoms or warning lights you’ve noticed so the team can advise on the right diagnostic starting point.",
     icon: "scan",
@@ -39,7 +37,6 @@ export const featuredServices: Service[] = [
   {
     slug: "wheel-alignment",
     title: "Wheel Alignment",
-    eyebrow: "Steering and tyre wear",
     description: "Get help with uneven tyre wear, steering feel or a car that pulls to one side.",
     detail: "Describe the way the vehicle handles and any uneven tyre wear when requesting an appointment.",
     icon: "wheel",
@@ -51,7 +48,7 @@ export const servicePackages: Service[] = [
   {
     slug: "comprehensive-diagnostic-assessment",
     title: "Comprehensive Diagnostic Assessment",
-    eyebrow: "Diagnostics",
+    priceAud: 149,
     description: "A mechanical and electronic assessment to investigate faults and identify issues that may need attention.",
     detail: "Share any warning lights or symptoms with the workshop so the team can confirm what the assessment will cover.",
     icon: "scan",
@@ -60,7 +57,7 @@ export const servicePackages: Service[] = [
   {
     slug: "preventive-maintenance-package",
     title: "Preventive Maintenance Package",
-    eyebrow: "Scheduled maintenance",
+    priceAud: 289,
     description: "Scheduled fluid changes, filter replacement and a safety check.",
     detail: "Let the workshop know your vehicle’s make, model, year and service history so the team can confirm what maintenance is due.",
     icon: "wrench",
@@ -69,7 +66,7 @@ export const servicePackages: Service[] = [
   {
     slug: "advanced-engine-calibration",
     title: "Advanced Engine Calibration",
-    eyebrow: "Engine calibration",
+    priceAud: 349,
     description: "Calibration of ignition, fuel injection and emission controls.",
     detail: "Ask the workshop whether calibration is suitable for your vehicle and which systems the work would cover.",
     icon: "settings",
@@ -77,19 +74,17 @@ export const servicePackages: Service[] = [
   },
 ];
 
-export const shopServices: Service[] = [
-  {
-    slug: "general-car-service",
-    title: "General Car Service",
-    eyebrow: "Routine servicing",
-    description: "A starting point for keeping your car ready for everyday driving.",
-    detail: "Tell us about your vehicle and what it needs. We’ll help you work out the right service and confirm the scope before any work begins.",
-    icon: "car",
-    number: "07",
-  },
-];
+const generalCarService: Service = {
+  slug: "general-car-service",
+  title: "General Car Service",
+  description: "A starting point for keeping your car ready for everyday driving.",
+  detail: "Tell us about your vehicle and what it needs. We’ll help you work out the right service and confirm the scope before any work begins.",
+  icon: "car",
+  number: "07",
+};
 
-export const services = [...featuredServices, ...servicePackages, ...shopServices];
+export const workshopServices = [generalCarService, ...featuredServices];
+export const services = [...workshopServices, ...servicePackages];
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
