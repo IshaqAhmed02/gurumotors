@@ -1,11 +1,11 @@
 .header {
-  --nav-background: #fffaf2;
-  --nav-foreground: #231b1a;
-  --nav-muted: #493f3b;
-  --nav-border: #e0d4ca;
-  --nav-hover: #f4ece3;
-  --nav-current: #f5e2df;
-  --nav-current-text: #8b1a26;
+  --nav-background: #103d45;
+  --nav-foreground: #fff4e8;
+  --nav-muted: #e3ede9;
+  --nav-border: #32646a;
+  --nav-hover: #20525a;
+  --nav-current: #28616a;
+  --nav-current-text: #ffffff;
   --nav-accent: var(--workshop-accent);
   --nav-accent-hover: #a71927;
   --nav-side: 24px;
